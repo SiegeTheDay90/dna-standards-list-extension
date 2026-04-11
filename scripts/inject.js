@@ -1,10 +1,9 @@
-console.log("Injected Script: ");
+console.log("Running Standards Description Fixer...");
 const desc_dict = {};
 
 // Build a dictionary mapping GUID's to description strings.
 document.querySelectorAll('script').forEach(script => {
   if (script.textContent.includes('APP_DATA') && !script.textContent.includes('STANDARDS_APP_DATA')) {
-    console.log("Found APP_DATA");
     JSON.parse(
       script.textContent.slice(11)
     )['meta']['assessment_standards'].forEach(standard => {
