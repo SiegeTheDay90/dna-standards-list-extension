@@ -563,5 +563,8 @@ let APP_DATA = {"base_url":"https:\/\/vertexacademies.illuminateed.com\/live\/",
     "last_updated":"2026-03-29 22:24:09",
     "constants":{"STALE_DATA":"stale data"}
 }
-
-console.log(APP_DATA['meta']['assessment_standards'])
+descriptions = {}
+APP_DATA['meta']['assessment_standards'].forEach(standard => {
+    descriptions[standard.guid] = standard.description
+})
+console.log(descriptions)
